@@ -1,0 +1,53 @@
+{
+  "name": "agentflow",
+  "version": "0.1.0",
+  "description": "Provider-neutral TypeScript agent framework with tools, workflows, transports, policy, telemetry, and deterministic tests.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    },
+    "./features/*": {
+      "types": "./dist/features/*/index.d.ts",
+      "default": "./dist/features/*/index.js"
+    },
+    "./features/*/*": {
+      "types": "./dist/features/*/*/index.d.ts",
+      "default": "./dist/features/*/*/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "agent",
+    "agentflow",
+    "llm",
+    "workflow",
+    "tools",
+    "sse",
+    "websocket"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
